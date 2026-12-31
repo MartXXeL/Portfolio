@@ -63,15 +63,15 @@
 </main>
 <footer><div class="ancho">Martxel Asteinza, Gernika. Modelos 3D hechos por código para esta página. Naipes: Basquetteur y Germarquezm, <a href="https://commons.wikimedia.org/wiki/Category:Castilian_pattern">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es">CC BY-SA 3.0</a>. Paño de ambientCG e iconos de Simple Icons, CC0. Otros logos: Font Awesome (CC BY 4.0), Devicon (MIT) y el del proyecto Camoufox. Letras: JetBrains Mono y Mona Sans, licencia OFL. Three.js, licencia MIT. Las marcas citadas son de sus dueños.</div></footer>
 <button class="tirador" type="button" id="abre-cajon" aria-haspopup="dialog"><img class="logo" src="img/logos/gmail.svg" alt="" width="24" height="24"><span>Escríbeme</span></button>
-<dialog class="cajon" id="cajon" aria-labelledby="t-cajon"><form id="mensaje" novalidate>
+<dialog class="cajon" id="cajon" aria-labelledby="t-cajon"><form id="mensaje" data-clave="" novalidate>
 <header><div><h2 id="t-cajon">Escríbeme</h2><p>Cuéntame qué tienes entre manos. Lo leo yo.</p></div><button class="cierra" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></header>
 <label>Tu correo o tu teléfono<input id="m-contacto" name="contacto" autocomplete="email" inputmode="email" maxlength="120" aria-describedby="e-contacto"><small id="e-contacto"></small></label>
 <label>Título<input id="m-titulo" name="titulo" maxlength="120" autocomplete="off" aria-describedby="e-titulo"><small id="e-titulo"></small></label>
 <label>Mensaje<textarea id="m-texto" name="texto" rows="7" maxlength="4000" aria-describedby="e-texto"></textarea><small id="e-texto"></small></label>
 <input class="solo" id="m-web" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button class="boton lleno" type="submit">Enviar mensaje</button>
+<button class="boton lleno" type="submit">Enviar desde mi correo</button>
 <p class="resultado" id="resultado" role="status"></p>
-<p class="nota">Me llega a <a href="mailto:asteinzamartxel@gmail.com">asteinzamartxel@gmail.com</a> a través de FormSubmit. Solo uso tus datos para contestarte.</p></form></dialog>
+<p class="nota">Se abre tu app de correo con el mensaje ya escrito para <a href="mailto:asteinzamartxel@gmail.com">asteinzamartxel@gmail.com</a>. Solo uso tus datos para contestarte.</p></form></dialog>
 <dialog id="visor" aria-label="Documento ampliado"><button class="mando" type="button">Cerrar</button><img alt="" width="1240" height="1754"></dialog>
-<script src="lib/qrcode.js"></script><script src="lib/letra.js"></script><script src="js/demos.js?v=baaa5f46"></script><script type="module" src="js/site.js?v=6d2a446d"></script>
+<script src="lib/qrcode.js"></script><script src="lib/letra.js"></script><script src="js/demos.js?v=baaa5f46"></script><script type="module" src="js/site.js?v=825ef4ad"></script>
 </body></html>

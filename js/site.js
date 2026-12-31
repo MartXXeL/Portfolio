@@ -44,27 +44,28 @@ $$('.pantalla').forEach(p => {
   new IntersectionObserver(e => { if (!e.at(-1).isIntersecting) v.pause(); else if (!parado) v.play().catch(() => {}); }, { threshold: .25 }).observe(p);
 });
 
-/* ---- panel lateral: el mensaje va a mi correo por FormSubmit, sin servidor propio ---- */
+/* ---- panel lateral: el mensaje va a mi correo por Web3Forms, sin servidor propio ---- */
 {
-  const CORREO = 'asteinzamartxel@gmail.com', caja = $('#cajon'), f = $('#mensaje'), dice = $('#resultado'), envia = $('[type=submit]', f), c = { contacto: $('#m-contacto'), titulo: $('#m-titulo'), texto: $('#m-texto') };
+  const CORREO = 'asteinzamartxel@gmail.com', caja = $('#cajon'), f = $('#mensaje'), dice = $('#resultado'), CLAVE = f.dataset.clave, envia = $('[type=submit]', f), c = { contacto: $('#m-contacto'), titulo: $('#m-titulo'), texto: $('#m-texto') };
   const abre = () => { dice.textContent = ''; caja.showModal(); c.contacto.focus(); };
   $('#abre-cajon').onclick = abre; $$('[data-cajon]').forEach(b => b.onclick = abre); $('.cierra', caja).onclick = () => caja.close(); caja.addEventListener('click', e => { if (e.target === caja) caja.close(); });
   const esCorreo = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v), esTelefono = v => /^\+?[\d\s().-]+$/.test(v) && v.replace(/\D/g, '').length >= 9 && v.replace(/\D/g, '').length <= 15;
   const marca = (k, t) => { c[k].setAttribute('aria-invalid', !!t); $('#e-' + k).textContent = t; return !t; };
   const revisa = { contacto: () => marca('contacto', esCorreo(c.contacto.value.trim()) || esTelefono(c.contacto.value.trim()) ? '' : 'Escribe un correo o un teléfono válido, para poder contestarte'), titulo: () => marca('titulo', c.titulo.value.trim() ? '' : 'Ponle un título'), texto: () => marca('texto', c.texto.value.trim() ? '' : 'Escribe el mensaje') };
   for (const k in c) c[k].addEventListener('input', () => { if (c[k].getAttribute('aria-invalid') === 'true') revisa[k](); });
-  const di = (t, mal, enlace) => { dice.className = 'resultado ' + (mal ? 'mal' : 'bien'); dice.textContent = t; if (enlace) { const a = document.createElement('a'); a.href = enlace; a.textContent = 'Abrirlo en mi app de correo'; dice.append(' ', a); } };
+  const di = (t, mal, enlace) => { dice.className = 'resultado ' + (mal ? 'mal' : 'bien'); dice.textContent = t; if (enlace) { const a = document.createElement('a'); a.href = enlace; a.textContent = mal ? 'Abrirlo en mi app de correo' : 'Abrirla otra vez'; dice.append(' ', a); } };
   f.onsubmit = async e => {
     e.preventDefault(); const mal = Object.keys(c).filter(k => !revisa[k]()); if (mal.length) return c[mal[0]].focus(); if ($('#m-web').value) return di('Mensaje enviado. Gracias.');
     const contacto = c.contacto.value.trim(), titulo = c.titulo.value.trim(), texto = c.texto.value.trim(), carta = `mailto:${CORREO}?subject=${encodeURIComponent(titulo)}&body=${encodeURIComponent(`${texto}\n\n${contacto}`)}`;
     if (raiz.dataset.visor) return di(`Desde esta vista previa no se puede enviar. Escríbeme a ${CORREO}.`, true, carta);
-    envia.disabled = true; envia.textContent = 'Enviando'; dice.textContent = '';
+    if (!CLAVE) { location.href = carta; return di('Se ha abierto tu app de correo con el mensaje escrito: solo falta que le des a enviar.', false, carta); }
+    const rotulo = envia.textContent; envia.disabled = true; envia.textContent = 'Enviando'; dice.textContent = '';
     try {
-      const datos = { Contacto: contacto, Título: titulo, Mensaje: texto, _subject: `Portfolio: ${titulo}`, _template: 'table' }; if (esCorreo(contacto)) datos._replyto = contacto;
-      const r = await fetch(`https://formsubmit.co/ajax/${CORREO}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(datos) }), j = await r.json().catch(() => ({}));
-      if (!r.ok || String(j.success) !== 'true') throw Object.assign(new Error(j.message || `error ${r.status}`), { respuesta: true }); f.reset(); di('Mensaje enviado. Te contesto en cuanto lo lea.');
-    } catch (x) { console.warn('No se pudo enviar:', x.message); di(/activat/i.test(x.message) ? 'El buzón está pendiente de activar, así que aún no ha llegado. Tu mensaje sigue aquí.' : x.respuesta ? `No se ha podido enviar (${x.message}). Tu mensaje sigue aquí.` : 'No se ha podido conectar para enviarlo. Revisa la conexión o el bloqueador de anuncios. Tu mensaje sigue aquí.', true, carta); }
-    envia.disabled = false; envia.textContent = 'Enviar mensaje';
+      const datos = { access_key: CLAVE, subject: `Portfolio: ${titulo}`, from_name: 'Portfolio', Contacto: contacto, Título: titulo, message: texto }; if (esCorreo(contacto)) datos.replyto = contacto;
+      const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(datos), signal: AbortSignal.timeout?.(20000) }), j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.success) throw new Error(j.message || `error ${r.status}`); f.reset(); di('Mensaje enviado. Te contesto en cuanto lo lea.');
+    } catch (x) { console.warn('No se pudo enviar:', x.message); di('No se ha podido enviar. Tu mensaje sigue aquí.', true, carta); }
+    envia.disabled = false; envia.textContent = rotulo;
   };
 }
 

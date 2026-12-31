@@ -115,15 +115,17 @@ CAPAS_M=capas('akormus','La arquitectura, capa a capa','El motor no sabe que exi
  ('En línea','#dd2c00','Cuatro móviles, cuatro motores iguales y la misma semilla. Solo viajan las jugadas, y Firebase hace de mensajero.','firebase')])
 
 CORREO='asteinzamartxel@gmail.com'
+# Clave de Web3Forms (es pública, va en la página). Vacía: el formulario abre la app de correo con todo escrito.
+CLAVE=''
 LINKEDIN='https://es.linkedin.com/in/martxel-asteinza-ansola-6b36a7439'
 EQUIS='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
 CAJON=f'''<button class="tirador" type="button" id="abre-cajon" aria-haspopup="dialog">{img('gmail')}<span>Escríbeme</span></button>
-<dialog class="cajon" id="cajon" aria-labelledby="t-cajon"><form id="mensaje" novalidate>
+<dialog class="cajon" id="cajon" aria-labelledby="t-cajon"><form id="mensaje" data-clave="{CLAVE}" novalidate>
 <header><div><h2 id="t-cajon">Escríbeme</h2><p>Cuéntame qué tienes entre manos. Lo leo yo.</p></div><button class="cierra" type="button" aria-label="Cerrar">{EQUIS}</button></header>
 <label>Tu correo o tu teléfono<input id="m-contacto" name="contacto" autocomplete="email" inputmode="email" maxlength="120" aria-describedby="e-contacto"><small id="e-contacto"></small></label>
 <label>Título<input id="m-titulo" name="titulo" maxlength="120" autocomplete="off" aria-describedby="e-titulo"><small id="e-titulo"></small></label>
 <label>Mensaje<textarea id="m-texto" name="texto" rows="7" maxlength="4000" aria-describedby="e-texto"></textarea><small id="e-texto"></small></label>
 <input class="solo" id="m-web" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button class="boton lleno" type="submit">Enviar mensaje</button>
+<button class="boton lleno" type="submit">{"Enviar mensaje" if CLAVE else "Enviar desde mi correo"}</button>
 <p class="resultado" id="resultado" role="status"></p>
-<p class="nota">Me llega a <a href="mailto:{CORREO}">{CORREO}</a> a través de FormSubmit. Solo uso tus datos para contestarte.</p></form></dialog>'''
+<p class="nota">{"Me llega a" if CLAVE else "Se abre tu app de correo con el mensaje ya escrito para"} <a href="mailto:{CORREO}">{CORREO}</a>{" a través de Web3Forms" if CLAVE else ""}. Solo uso tus datos para contestarte.</p></form></dialog>'''

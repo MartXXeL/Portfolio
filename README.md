@@ -47,7 +47,7 @@ Para añadir capturas de Akormus, guárdalas en `img/akormus/` con los nombres q
 
 ## El formulario
 
-La web no tiene servidor: el mensaje se manda a mi correo con [FormSubmit](https://formsubmit.co). La primera vez que se envía algo desde una dirección nueva, FormSubmit manda un correo de activación; hasta pulsar su enlace, los mensajes no llegan. Si el envío falla, el panel conserva el texto y ofrece abrirlo en la app de correo.
+La web no tiene servidor: el mensaje se manda a mi correo con [Web3Forms](https://web3forms.com). La clave de acceso es pública y va en `CLAVE`, en `herramientas/piezas.py`. Sin clave, o si el envío falla, el formulario abre la app de correo con el mensaje ya escrito.
 
 ## Comprobarla
 
