@@ -19,7 +19,7 @@ YO='<img class="yo" src="https://avatars.githubusercontent.com/u/181946082?s=96"
 def pj(id,nom,res,ficha,media,cuerpo):
     NOMBRES.append((id,nom)); f=''.join(f'<div><dt>{k}</dt><dd>{chips(v) if isinstance(v,list) else v}</dd></div>' for k,v in ficha)
     return id,f'''<article class="pj" data-vista="{id}" data-titulo="{nom}" hidden>
-<div class="ancho"><header class="cabeza"><p class="orden">{YO}<i>MartXXeL@github</i>:~$ <b>cd {id} &amp;&amp; cat LEEME.md</b></p><h1 tabindex="-1">{nom}</h1><p class="resumen">{res}</p><dl class="ficha">{f}</dl>
+<div class="ancho"><header class="cabeza"><p class="orden"><i>MartXXeL@github</i>:~$ <b>cd {id} &amp;&amp; cat LEEME.md</b></p><h1 tabindex="-1">{nom}</h1><p class="resumen">{res}</p><dl class="ficha">{f}</dl>
 {media}</header>
 <div class="cuerpo">{cuerpo}</div></div>
 %SIGUE_{id}%</article>'''
