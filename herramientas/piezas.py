@@ -14,10 +14,12 @@ def dos(a,b): return f'<div class="bloque dos"><div><h2>{a[0]}</h2><p>{a[1]}</p>
 def video(f,alt,cap,ar='16/9'): return f'<figure class="marco" style="--ar:{ar}"><div class="pantalla"><video src="media/{f}.mp4" poster="img/v-{f}.webp" muted loop playsinline preload="none" aria-label="{h(alt)}"></video><button class="parar" type="button" aria-label="Pausar el vídeo"><svg viewBox="0 0 18 18"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg></button></div><figcaption>{cap}</figcaption></figure>'
 
 NOMBRES=[]
+# el avatar se pide a GitHub: si lo cambio allí, cambia aquí
+YO='<img class="yo" src="https://avatars.githubusercontent.com/u/181946082?s=96" alt="" width="24" height="24" onerror="this.remove()">'
 def pj(id,nom,res,ficha,media,cuerpo):
     NOMBRES.append((id,nom)); f=''.join(f'<div><dt>{k}</dt><dd>{chips(v) if isinstance(v,list) else v}</dd></div>' for k,v in ficha)
     return id,f'''<article class="pj" data-vista="{id}" data-titulo="{nom}" hidden>
-<div class="ancho"><header class="cabeza"><p class="orden"><i>martxel@github</i>:~$ <b>cd {id} &amp;&amp; cat LEEME.md</b></p><h1 tabindex="-1">{nom}</h1><p class="resumen">{res}</p><dl class="ficha">{f}</dl>
+<div class="ancho"><header class="cabeza"><p class="orden">{YO}<i>MartXXeL@github</i>:~$ <b>cd {id} &amp;&amp; cat LEEME.md</b></p><h1 tabindex="-1">{nom}</h1><p class="resumen">{res}</p><dl class="ficha">{f}</dl>
 {media}</header>
 <div class="cuerpo">{cuerpo}</div></div>
 %SIGUE_{id}%</article>'''

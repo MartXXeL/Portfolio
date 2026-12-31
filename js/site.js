@@ -58,12 +58,12 @@ $$('.pantalla').forEach(p => {
     e.preventDefault(); const mal = Object.keys(c).filter(k => !revisa[k]()); if (mal.length) return c[mal[0]].focus(); if ($('#m-web').value) return di('Mensaje enviado. Gracias.');
     const contacto = c.contacto.value.trim(), titulo = c.titulo.value.trim(), texto = c.texto.value.trim(), carta = `mailto:${CORREO}?subject=${encodeURIComponent(titulo)}&body=${encodeURIComponent(`${texto}\n\n${contacto}`)}`;
     if (raiz.dataset.visor) return di(`Desde esta vista previa no se puede enviar. Escríbeme a ${CORREO}.`, true, carta);
-    envia.disabled = true; envia.textContent = 'Enviando';
+    envia.disabled = true; envia.textContent = 'Enviando'; dice.textContent = '';
     try {
       const datos = { Contacto: contacto, Título: titulo, Mensaje: texto, _subject: `Portfolio: ${titulo}`, _template: 'table' }; if (esCorreo(contacto)) datos._replyto = contacto;
       const r = await fetch(`https://formsubmit.co/ajax/${CORREO}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(datos) }), j = await r.json().catch(() => ({}));
-      if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status); f.reset(); di('Mensaje enviado. Te contesto en cuanto lo lea.');
-    } catch (x) { console.warn('No se pudo enviar:', x.message); di('No se ha podido enviar. Tu mensaje sigue aquí.', true, carta); }
+      if (!r.ok || String(j.success) !== 'true') throw Object.assign(new Error(j.message || `error ${r.status}`), { respuesta: true }); f.reset(); di('Mensaje enviado. Te contesto en cuanto lo lea.');
+    } catch (x) { console.warn('No se pudo enviar:', x.message); di(/activat/i.test(x.message) ? 'El buzón está pendiente de activar, así que aún no ha llegado. Tu mensaje sigue aquí.' : x.respuesta ? `No se ha podido enviar (${x.message}). Tu mensaje sigue aquí.` : 'No se ha podido conectar para enviarlo. Revisa la conexión o el bloqueador de anuncios. Tu mensaje sigue aquí.', true, carta); }
     envia.disabled = false; envia.textContent = 'Enviar mensaje';
   };
 }
