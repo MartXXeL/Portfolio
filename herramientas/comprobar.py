@@ -18,7 +18,7 @@ if html != antes:
 
 # archivos que piden el HTML, el CSS y los módulos
 for ruta in set(re.findall(r'(?:src|href|poster)="((?!https?:|mailto:|data:|#)[^"]+)"', html)):
-    if not (RAIZ / ruta).exists():
+    if not (RAIZ / ruta.split('?')[0]).exists():
         fallos.append(f"index.html pide {ruta} y no existe")
 for css in (RAIZ / "css").glob("*.css"):
     for ruta in re.findall(r"url\((?![\"']?data:)[\"']?([^)\"']+)", css.read_text(encoding="utf-8")):

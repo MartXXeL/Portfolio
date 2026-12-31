@@ -26,9 +26,6 @@ P.append(pj('akormus','Akormus','Una app Android para jugar al mus contra la má
  [('Qué es','Juego propio, diseñado y programado desde cero'),('Hecho con',['Kotlin','Jetpack Compose','Firebase','GitHub Actions']),('Estado','Versión 0.7.12, en preparación para Google Play')],
  PARTIDA,
  LINEA
- +bloque('Practicar con la calculadora','Es la de la app, portada a esta página. Toca una carta para cambiarla: cada cifra es la probabilidad de que tu pareja gane ese lance, simulando 40.000 repartos en tu navegador.','''<div class="mesa" id="mus"><div class="tapete"><div class="pano"><span class="p2"></span><span class="p1"></span><span class="p3"></span></div><div class="mano"></div></div>
-<div><img class="icono" src="img/mus/logo.webp" alt="Icono de Akormus" width="76" height="76"><dl class="lances"></dl><p id="mus-n" aria-live="off"></p><div class="mandos" role="group" aria-label="Tu posición en la mesa"></div><div class="mandos"><button class="opcion" type="button" id="repartir">Repartir otra mano</button></div></div></div>
-''')
  +APRENDE+ADEMAS
  +dos(('El problema','Las apps de mus que probé son casi solo la mesa. Cuesta aprender en ellas por qué una jugada es buena, y es habitual que la máquina eche órdagos sin sentido.'),
      ('El objetivo','Un solo sitio para aprender las reglas a ocho reyes, estudiar jugadas con cifras y jugar contra una máquina que piensa la partida entera y no solo el lance.'))

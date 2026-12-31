@@ -36,42 +36,6 @@ demo('telescraperra', () => {
   [...elige.children].forEach((b, i) => b.onclick = () => corre(i)); alVer(caja, () => corre(1));
 });
 
-/* ================= Akormus: la calculadora ================= */
-demo('akormus', () => {
-  const NUM = ['A', '2', '3', '4', '5', '6', '7', 'S', 'C', 'R'], NOM = ['As', 'Dos', 'Tres', 'Cuatro', 'Cinco', 'Seis', 'Siete', 'Sota', 'Caballo', 'Rey'], PALO = ['oros', 'copas', 'espadas', 'bastos'];
-  const RANGO = [0, 0, 7, 1, 2, 3, 4, 5, 6, 7], PUNTOS = [1, 4, 5, 6, 7, 10, 10, 10], ORDEN = { 31: 8, 32: 7, 40: 6, 37: 5, 36: 4, 35: 3, 34: 2, 33: 1 }, META = 40000;
-  const grande = m => { const s = [...m].sort((a, b) => b - a); return ((s[0] * 8 + s[1]) * 8 + s[2]) * 8 + s[3]; }, chica = m => { const s = [...m].sort((a, b) => a - b); return 4095 - (((s[0] * 8 + s[1]) * 8 + s[2]) * 8 + s[3]); };
-  const pares = m => { const c = [0, 0, 0, 0, 0, 0, 0, 0]; for (const x of m) c[x]++; let a = -1, b = -1; for (let r = 7; r >= 0; r--) { if (c[r] === 4) return 300 + r * 9; if (c[r] === 3) return 200 + r * 8; if (c[r] === 2) a < 0 ? a = r : b = r; } return b >= 0 ? 300 + a * 8 + b : a >= 0 ? 100 + a * 8 : 0; };
-  const suma = m => m.reduce((s, x) => s + PUNTOS[x], 0), gana = v => { let b = 0; for (let i = 1; i < 4; i++) if (v[i] > v[b]) b = i; return b; };
-  const caja = $('#mus'), mano = caja.querySelector('.mano'), dl = caja.querySelector('.lances'), pos = caja.querySelector('.mandos'), nota = $('#mus-n');
-  let yo = 0, cartas = [], turno = 0; const L = ['Grande', 'Chica', 'Pares', 'Juego o punto'];
-  dl.innerHTML = L.map(l => `<div><dt>${l}</dt><dd></dd><i></i></div>`).join(''); const filas = [...dl.children];
-  for (const p of ['p1', 'p2', 'p3']) caja.querySelector('.' + p).innerHTML = '<img src="img/mus/Atras.webp" alt="" width="46" height="70">'.repeat(4);
-  pos.innerHTML = ['Mano', 'Segundo', 'Tercero', 'Postre'].map(t => `<button class="opcion" type="button">${t}</button>`).join('');
-  const botones = [0, 1, 2, 3].map(q => { const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--q', q); b.onclick = () => { let [n, p] = cartas[q]; do { n = (n + 1) % 10; } while (cartas.some((c, i) => i !== q && c[0] === n && c[1] === p)); cartas[q] = [n, p]; pinta(q); calcula(); }; mano.append(b); return b; });
-  function pinta(q) { const [n, p] = cartas[q], t = `${NOM[n]} de ${PALO[p]}`; botones[q].innerHTML = `<img class="nueva" src="img/mus/${NUM[n]}${PALO[p]}.webp" alt="" width="208" height="319">`; botones[q].setAttribute('aria-label', t + ', cambiar'); }
-  function calcula() {
-    const id = ++turno, miMano = cartas.map(c => RANGO[c[0]]), resto = []; for (let n = 0; n < 10; n++) { const k = 4 - cartas.filter(c => c[0] === n).length; for (let i = 0; i < k; i++) resto.push(RANGO[n]); }
-    const g = [0, 0, 0, 0], T = resto.length; let n = 0;
-    const tanda = () => {
-      if (id !== turno) return; const hasta = Math.min(META, n + 1600);
-      for (; n < hasta; n++) {
-        for (let i = 0; i < 12; i++) { const j = i + Math.random() * (T - i) | 0, x = resto[i]; resto[i] = resto[j]; resto[j] = x; }
-        const m = []; let o = 0; for (let a = 0; a < 4; a++) m.push(a === yo ? miMano : resto.slice(o, o += 4));
-        const mio = a => (a & 1) === (yo & 1); if (mio(gana(m.map(grande)))) g[0]++; if (mio(gana(m.map(chica)))) g[1]++;
-        const pr = m.map(pares); if (pr.some(Boolean) && mio(gana(pr))) g[2]++;
-        const s = m.map(suma), j = s.map(x => ORDEN[x] || 0); if (mio(gana(j.some(Boolean) ? j : s))) g[3]++;
-      }
-      filas.forEach((f, i) => { const v = g[i] / n * 100; f.querySelector('dd').textContent = v.toFixed(0) + ' %'; f.querySelector('i').style.setProperty('--v', v); });
-      nota.textContent = `${n.toLocaleString('es-ES')} repartos simulados`; if (n < META) requestAnimationFrame(tanda);
-    }; tanda();
-  }
-  const sienta = i => { yo = i; [...pos.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); calcula(); };
-  [...pos.children].forEach((b, i) => b.onclick = () => sienta(i));
-  const reparte = fija => { const m = []; if (fija) m.push(...fija); while (m.length < 4) { const c = [Math.random() * 10 | 0, Math.random() * 4 | 0]; if (!m.some(d => d[0] === c[0] && d[1] === c[1])) m.push(c); } cartas = m.sort((a, b) => RANGO[b[0]] - RANGO[a[0]]); [0, 1, 2, 3].forEach(pinta); };
-  $('#repartir').onclick = () => { reparte(); calcula(); };
-  reparte([[9, 0], [9, 1], [5, 2], [1, 3]]); sienta(1);
-});
 
 /* ================= Albaranes: QR y Code 39 en vectorial ================= */
 demo('albaranes', () => {

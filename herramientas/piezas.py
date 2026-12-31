@@ -94,12 +94,15 @@ APRENDE='<section class="bloque"><h2>Aprender y estudiar</h2><p>Un manual de mus
  ('frases','La frase del día y el buscador de frases','318 frases de mus','Refranes, jugadas con nombre y formas de envidar, con buscador.'),
  ('datos','Datos curiosos con probabilidades exactas','101 datos curiosos','Probabilidades exactas de las 91.390 manos, historia y señas.')])+'</div></section>'
 ADEMAS='<section class="bloque"><h2>Y además</h2>'+cosas([
+ ('Calculadora','La probabilidad de ganar cada lance según lo que sabes: tus cartas, los descartes y lo que se declara.'),
  ('Solitario del día','El mismo reparto para todos, cada día. También hay partidas libres.'),
  ('La gaceta del mus','Noticias de torneos y regiones, también en euskera, con aspecto de periódico.'),
  ('Videoteca','Doce estanterías de vídeos: másteres, txapelketak, señas, estrategia e historia.'),
  ('Carné de socio','Tu avatar, tu nombre y tus estadísticas por modalidad y nivel.'),
  ('Tienda con duros','Más de cien objetos que se ganan jugando: marcos, tapetes, piedras, títulos y entradas.'),
- ('Sitios y ambiente','Bar, barra, txoko, terraza y callejón, con música y ruido de naipes.')]).replace('class="cosas"','class="cosas tres3"')+'</section>'
+ ('Sitios y ambiente','Bar, barra, txoko, terraza y callejón, con música y ruido de naipes.'),
+ ('Barajado de verdad','Las cartas se mezclan como en la mesa, y a veces salen pegadas.'),
+ ('Charla','Frases hechas para hablar con tu compañero, y te hace caso.')]).replace('class="cosas"','class="cosas tres3"')+'</section>'
 
 CAPAS_M=capas('akormus','La arquitectura, capa a capa','El motor no sabe que existe Android: las reglas y el cálculo viven en un módulo de Kotlin puro que se prueba en segundos, sin emulador. Encima van la máquina, el estado y la mesa.',[
  ('Mesa','#4285f4','Jetpack Compose dibuja el tapete, las cartas y las piedras en perspectiva, medidos en centímetros, y anima cada jugada.','compose'),

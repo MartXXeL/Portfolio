@@ -17,7 +17,7 @@ BREVE={
  'cursiva':('Mi proyecto de emprendimiento: un cuaderno de caligrafía y su web, con el libro en 3D y una prueba que mide tu letra.',['JavaScript','Three.js','SVG']),
  'kaminoko':('La renovación de la web de un hotel de Urdaibai que se quedaba corta: agua, niebla y aves de la ría en un tema propio.',['WordPress','PHP','WebGL']),
  'akormus':('Una app Android para jugar al mus contra la máquina o en línea con otras tres personas, y para aprenderlo.',['Kotlin','Jetpack Compose','Firebase'])}
-FOTO={'telescraperra':'img/p-telescraperra.webp','albaranes':'img/p-albaranes.webp','cursiva':'img/p-cursiva.webp','kaminoko':'img/v-kaminoko.webp','akormus':'img/p-akormus.webp'}
+FOTO={'telescraperra':'img/p-telescraperra.webp','albaranes':'img/p-albaranes.webp','cursiva':'img/p-cursiva.webp','kaminoko':'img/v-kaminoko.webp','akormus':'img/akormus/logo.webp'}
 for i,k in enumerate(ORDEN):
     n=ORDEN[(i+1)%5]; P[k]=P[k].replace(f'%SIGUE_{k}%',f'<nav class="sigue" aria-label="Más proyectos"><div class="ancho"><a href="#proyectos">Todos los proyectos</a><a href="#{n}">Siguiente: {NOM[n]}</a></div></nav>')
 piezas_html=''.join(f'<a class="pieza" href="#{k}"><div class="txt"><h3>{NOM[k]}</h3><p>{BREVE[k][0]}</p><span class="con">{chips(BREVE[k][1])}</span><span class="abre">Ver el proyecto</span></div><div class="marcofoto"><img class="foto{" llena" if k in ("kaminoko","akormus") else ""}" src="{FOTO[k]}" alt="" loading="lazy" width="900" height="700"></div></a>' for k in ORDEN)
@@ -59,4 +59,7 @@ html=f'''<!DOCTYPE html>
 <dialog id="visor" aria-label="Documento ampliado"><button class="mando" type="button">Cerrar</button><img alt="" width="1240" height="1754"></dialog>
 <script src="lib/qrcode.js"></script><script src="lib/letra.js"></script><script src="js/demos.js"></script><script type="module" src="js/site.js"></script>
 </body></html>'''
+# una marca por contenido, para que el navegador no se quede con la versión anterior
+import hashlib,re
+html=re.sub(r'"((?:css|js)/[\w.]+\.(?:css|js))"',lambda m:f'"{m[1]}?v={hashlib.sha1((RAIZ/m[1]).read_bytes()).hexdigest()[:8]}"',html)
 (RAIZ/'index.html').write_text(html,encoding='utf-8'); print(len(html),"caracteres")
