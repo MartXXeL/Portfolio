@@ -22,14 +22,16 @@ P.append(pj('telescraperra','Telescraperra','Lee avisos en Telegram, monta la ap
   ('El panel','Servidor HTTP propio sin frameworks, con asistente de configuración, contraseña con PBKDF2, bloqueo por intentos fallidos e historial cifrado en SQLite.'),
   ('Los fallos de verdad','Cuotas que cambian a mitad, un vídeo en directo que tapa los botones, una guía de novedades que se pone encima de las cuotas. Cada uno acabó en una regla y en una prueba.')]))))
 
-P.append(pj('akormus','Akormus','Una app Android para aprender, practicar y jugar al mus. Con un motor de probabilidades propio y una máquina que juega en pareja, como en el bar.',
+P.append(pj('akormus','Akormus','Una app Android para jugar al mus contra la máquina o en línea con otras tres personas, y para aprenderlo de verdad.',
  [('Qué es','Juego propio, diseñado y programado desde cero'),('Hecho con',['Kotlin','Jetpack Compose','Firebase','GitHub Actions']),('Estado','Versión 0.7.12, en preparación para Google Play')],
- '''<div class="mesa" id="mus"><div class="tapete"><div class="pano"><span class="p2"></span><span class="p1"></span><span class="p3"></span></div><div class="mano"></div></div>
+ PARTIDA,
+ LINEA
+ +bloque('Practicar con la calculadora','Es la de la app, portada a esta página. Toca una carta para cambiarla: cada cifra es la probabilidad de que tu pareja gane ese lance, simulando 40.000 repartos en tu navegador.','''<div class="mesa" id="mus"><div class="tapete"><div class="pano"><span class="p2"></span><span class="p1"></span><span class="p3"></span></div><div class="mano"></div></div>
 <div><img class="icono" src="img/mus/logo.webp" alt="Icono de Akormus" width="76" height="76"><dl class="lances"></dl><p id="mus-n" aria-live="off"></p><div class="mandos" role="group" aria-label="Tu posición en la mesa"></div><div class="mandos"><button class="opcion" type="button" id="repartir">Repartir otra mano</button></div></div></div>
-<p class="nota">La calculadora de Akormus, portada a esta página: toca una carta para cambiarla. Cada cifra es la probabilidad de que tu pareja gane ese lance, simulando 40.000 repartos en tu navegador.</p>''',
- dos(('El problema','Las apps de mus que probé son casi solo la mesa. Cuesta aprender en ellas por qué una jugada es buena, y es habitual que la máquina eche órdagos sin sentido.'),
+''')
+ +APRENDE+ADEMAS
+ +dos(('El problema','Las apps de mus que probé son casi solo la mesa. Cuesta aprender en ellas por qué una jugada es buena, y es habitual que la máquina eche órdagos sin sentido.'),
      ('El objetivo','Un solo sitio para aprender las reglas a ocho reyes, estudiar jugadas con cifras y jugar contra una máquina que piensa la partida entera y no solo el lance.'))
- +RANGOS+MOVILES
  +CAPAS_M
  +bloque('Decisiones que importan','',dec([
   ('Pesar cada reparto','Saber que un rival «se queda un rey» cambia las cartas que quedan para los demás. Cada reparto simulado lleva un peso según cuántas cartas podía elegir, y así el resultado no depende del orden en que se rellena.'),
@@ -37,7 +39,7 @@ P.append(pj('akormus','Akormus','Una app Android para aprender, practicar y juga
   ('En línea sin servidor de juego','Los cuatro móviles llevan el mismo motor con la misma semilla y se mandan solo las jugadas. Como es determinista, las cuatro partidas van idénticas y basta Firebase para el mensaje.'),
   ('Barajar mal a propósito','En una mesa de verdad las cartas salen pegadas. Las mezclas siguen el modelo Gilbert-Shannon-Reeds: quedan 4,2 parejas seguidas de media, frente a 3,0 con un barajado perfecto.')]))
  +bloque('Medido jugando','Cada cambio en la máquina se mide en torneos automáticos entre versiones, con las mismas cartas y las parejas cambiadas de sitio.',
-  cifras([('66,5 %','de partidas ganadas por el nivel profesional al experto, en 600'),('26.000','líneas de Kotlin entre motor y app'),('10','rangos en las clasificatorias, de Hierro a Aspirante'),('300+','frases de mus, con buscador')]))
+  cifras([('66,5 %','de partidas ganadas por el nivel profesional al experto, en 600'),('26.000','líneas de Kotlin entre motor y app'),('9','bares en línea donde sentarse a jugar'),('300+','frases de mus, con buscador')]))
  +bloque('El desarrollo','',etapas([
   ('El motor de cálculo','Primero las reglas y la simulación, con sus pruebas, antes de dibujar una sola pantalla.'),
   ('0.1 a 0.4: de calculadora a juego','Interfaz en Compose, partida completa, máquina con tres niveles, solitario diario y mesa en primera persona.'),

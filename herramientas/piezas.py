@@ -73,7 +73,33 @@ CAPAS_K=capas('kaminoko','La portada, separada en capas','Lo que parece una sola
 LIBRO='<section class="bloque"><h2>Hojea el cuaderno</h2><p>Páginas reales del cuaderno en un libro que se puede girar. Toca una página para pasarla.</p><div class="libro tres" id="libro" role="img" aria-label="Libro en 3D con las páginas de La Cursiva"></div><div class="mandos" style="justify-content:center;align-items:center;margin-top:8px"><button class="mando" type="button" id="antes">Anterior</button><span id="pagina" aria-live="polite" style="min-width:13em;text-align:center">Cubierta</span><button class="mando" type="button" id="luego">Siguiente</button></div></section>'
 
 LIGAS=['Hierro','Bronce','Plata','Oro','Platino','Esmeralda','Diamante','Maestro','Gran Maestro','Aspirante']
-RANGOS='<section class="bloque"><h2>Diez rangos, diez escudos en 3D</h2><p>Los emblemas de las clasificatorias están modelados por código: metal, esmalte, piedras y plumas. Los mismos que lleva la app.</p><div class="rangos"><div class="tres" id="rangos" role="img" aria-label="Emblema de rango en 3D"></div><div><p id="liga" aria-live="polite">Oro</p><div id="ligas">'+''.join(f'<button type="button" data-n="{n}" aria-label="{n}" aria-pressed="{str(i==3).lower()}"><img src="img/rangos/{n.lower().replace(" ","_")}.webp" alt="" width="256" height="256" loading="lazy"></button>' for i,n in enumerate(LIGAS))+'</div></div></div></section>'
+def cap(f,alt): return f'<img src="img/akormus/{f}.webp" alt="{alt}" width="760" height="{ALTO[f]}" loading="lazy">'
+ALTO={'mesa':1379,'sala':1388,'bar':1345,'datos':1376,'frases':1372,'consejos':1376}
+def cosas(L): return '<dl class="cosas">'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in L)+'</dl>'
+PARTIDA='<div class="aparta" id="partida"><div class="pantallas">'+cap('mesa','Una mano en la mesa: los rivales pasan a la grande y te toca hablar')+'</div><div><h2>Una partida como en el bar</h2><p>Tú y tu compañero contra dos rivales, en una mesa vista desde tu silla: naipes españoles, piedras de metal y bocadillos. Tu compañero te pregunta antes de pasar y cumple lo que le pides.</p>'+cosas([
+ ('Partida a 40','Un juego suelto, una vaca al mejor de tres o de cinco, o al mejor de tres vacas.'),
+ ('Finales de partida','Las dos parejas empiezan entre 27 y 35 tantos: todo es presión.'),
+ ('A remar','Sales con 8 a 12 tantos contra 27 a 31. Hay que remontar.'),
+ ('Txapelketa','Ocho parejas a eliminatoria, cada ronda más fuerte, hasta el título de Txapeldun.'),
+ ('Reglas de la casa','El pedrete y la una real, para quien las juegue en su mesa.')])+'</div></div>'
+LINEA='<section class="bloque"><div class="aparta alreves"><div><h2>Multijugador</h2><p>Cuatro personas, cada una con su móvil. Entras solo o con tu pareja, y te sientas en un bar del pueblo como lo harías en la calle.</p>'+cosas([
+ ('Nueve bares abiertos','Mantas, Santanape, la txosna, el casino… Tocas una silla libre y, con las cuatro llenas, empieza la partida.'),
+ ('Sala con tu compañero','Con chat, y búsqueda de otra pareja a 40, en final de partida o en torneo.'),
+ ('Mesas privadas','Compartes un código y juegas con quien quieras.'),
+ ('Minitorneos','Ocho parejas, a eliminatoria.'),
+ ('Amigos y buzón','Añades por usuario o con un enlace, e invitas a tu mesa con un toque.'),
+ ('Clasificatorias','Al mejor de tres juegos, con gente de tu liga.')])+'<p class="escudos">'+''.join(f'<img src="img/rangos/{n.lower().replace(" ","_")}.webp" alt="{n}" title="{n}" width="256" height="256" loading="lazy">' for n in LIGAS)+'</p></div><div class="pantallas dos2">'+cap('bar','El bar Mantas visto desde arriba, con sus mesas y sillas libres')+cap('sala','La sala en línea, con los modos de juego y el chat')+'</div></div></section>'
+APRENDE='<section class="bloque"><h2>Aprender y estudiar</h2><p>Un manual de mus a ocho reyes por capítulos y, para quien ya sabe, todo lo que se comenta en la barra.</p><div class="tresp">'+''.join(f'<figure>{cap(f,alt)}<figcaption><b>{a}</b>{b}</figcaption></figure>' for f,alt,a,b in [
+ ('consejos','Consejo de experto: mus negro, dar mus con la jugada hecha','Consejos de experto','Descarte, envites, finales, engaño y pareja, con ejemplos en la mesa.'),
+ ('frases','La frase del día y el buscador de frases','318 frases de mus','Refranes, jugadas con nombre y formas de envidar, con buscador.'),
+ ('datos','Datos curiosos con probabilidades exactas','101 datos curiosos','Probabilidades exactas de las 91.390 manos, historia y señas.')])+'</div></section>'
+ADEMAS='<section class="bloque"><h2>Y además</h2>'+cosas([
+ ('Solitario del día','El mismo reparto para todos, cada día. También hay partidas libres.'),
+ ('La gaceta del mus','Noticias de torneos y regiones, también en euskera, con aspecto de periódico.'),
+ ('Videoteca','Doce estanterías de vídeos: másteres, txapelketak, señas, estrategia e historia.'),
+ ('Carné de socio','Tu avatar, tu nombre y tus estadísticas por modalidad y nivel.'),
+ ('Tienda con duros','Más de cien objetos que se ganan jugando: marcos, tapetes, piedras, títulos y entradas.'),
+ ('Sitios y ambiente','Bar, barra, txoko, terraza y callejón, con música y ruido de naipes.')]).replace('class="cosas"','class="cosas tres3"')+'</section>'
 
 CAPAS_M=capas('akormus','La arquitectura, capa a capa','El motor no sabe que existe Android: las reglas y el cálculo viven en un módulo de Kotlin puro que se prueba en segundos, sin emulador. Encima van la máquina, el estado y la mesa.',[
  ('Mesa','#4285f4','Jetpack Compose dibuja el tapete, las cartas y las piedras en perspectiva, medidos en centímetros, y anima cada jugada.','compose'),
@@ -85,9 +111,10 @@ CAPAS_M=capas('akormus','La arquitectura, capa a capa','El motor no sabe que exi
 
 CORREO='asteinzamartxel@gmail.com'
 LINKEDIN='https://es.linkedin.com/in/martxel-asteinza-ansola-6b36a7439'
+EQUIS='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
 CAJON=f'''<button class="tirador" type="button" id="abre-cajon" aria-haspopup="dialog">{img('gmail')}<span>Escríbeme</span></button>
 <dialog class="cajon" id="cajon" aria-labelledby="t-cajon"><form id="mensaje" novalidate>
-<header><h2 id="t-cajon">Escríbeme</h2><button class="mando cierra" type="button" aria-label="Cerrar">Cerrar</button></header>
+<header><div><h2 id="t-cajon">Escríbeme</h2><p>Cuéntame qué tienes entre manos. Lo leo yo.</p></div><button class="cierra" type="button" aria-label="Cerrar">{EQUIS}</button></header>
 <label>Tu correo o tu teléfono<input id="m-contacto" name="contacto" autocomplete="email" inputmode="email" maxlength="120" aria-describedby="e-contacto"><small id="e-contacto"></small></label>
 <label>Título<input id="m-titulo" name="titulo" maxlength="120" autocomplete="off" aria-describedby="e-titulo"><small id="e-titulo"></small></label>
 <label>Mensaje<textarea id="m-texto" name="texto" rows="7" maxlength="4000" aria-describedby="e-texto"></textarea><small id="e-texto"></small></label>

@@ -12,8 +12,8 @@ Mi web personal: cinco proyectos con modelos 3D, demos que se pueden tocar y tod
 - **Albaranes.** Los cinco documentos en vertical y horizontal, en inglés e italiano, con datos ficticios.
 - **La Cursiva.** El cuaderno en 3D, con páginas que se pasan, y una prueba que mide la letra.
 - **Kamiñoko.** Agua en WebGL y la portada separada en capas.
-- **Akormus.** Calculadora de mus, arquitectura en seis capas 3D, capturas de la app y los diez emblemas de rango en 3D.
-- **Panel «Escríbeme».** Un lateral desplegable con correo o teléfono, título y mensaje.
+- **Akormus.** Modos de juego, multijugador y apartados de la app con sus capturas, calculadora de mus y arquitectura en seis capas 3D.
+- **Panel «Escríbeme».** Una ventana con correo o teléfono, título y mensaje.
 
 ## Verlo en local
 
@@ -37,7 +37,7 @@ js/site.js      navegación entre vistas y arranque de cada pieza
 js/peli.js      maqueta de Telescraperra
 js/jalea.js     cuerpos blandos
 js/demos.js     calculadora de mus, códigos, agua, pluma y medidor de letra
-js/3d/          modelos: coche, capas, red, libro, emblemas
+js/3d/          modelos: coche, capas, red, libro
 docs/           imagen del README
 doc/            documentos de ejemplo, generados con datos ficticios
 lib/            Three.js, generador de QR y trazos de la letra
