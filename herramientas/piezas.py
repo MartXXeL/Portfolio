@@ -1,6 +1,10 @@
 """Piezas de HTML que comparten los proyectos y los bloques interactivos."""
 from html import escape as h
 
+LOGOS={'Python':'python','Playwright':'playwright','Camoufox':'camoufox','Telegram':'telegram','Gemini':'gemini','SQLite':'sqlite','GitHub Actions':'githubactions','Kotlin':'kotlin','Jetpack Compose':'compose','Firebase':'firebase','TypeScript':'typescript','SharePoint Framework':'microsoft','Vitest':'vitest','WordPress':'wordpress','WooCommerce':'woocommerce','PHP':'php','JavaScript':'javascript','WebGL':'webgl','Three.js':'threejs','SVG':'svg','Java':'java','C':'c','C++':'cpp','Spring Boot':'springboot','Flask':'flask','Django':'django','PostgreSQL':'postgresql','SQL Server':'sqlserver','Power BI':'powerbi','Microsoft Fabric':'microsoft','pytest':'pytest','JUnit':'junit','GitHub':'github','LinkedIn':'linkedin','Gmail':'gmail','Pydantic':'pydantic','HTML':'html5'}
+def img(f,alt=''): return f'<img class="logo{" oscuro" if f=="github" else ""}" src="img/logos/{f}.svg" alt="{alt}" width="24" height="24">'
+def chips(L): return '<span class="chips">'+''.join(f'<span class="chip">{img(LOGOS[n]) if n in LOGOS else ""}{n}</span>' for n in L)+'</span>'
+
 def flujo(L): return f'<ol class="flujo" style="--n:{len(L)}">'+''.join(f'<li style="--j:{j}"><i></i><b>{b}</b><span>{s}</span></li>' for j,(b,s) in enumerate(L))+'</ol>'
 def dec(L): return '<div class="decisiones">'+''.join(f'<div><h4>{a}</h4><p>{b}</p></div>' for a,b in L)+'</div>'
 def etapas(L): return '<ol class="etapas">'+''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a,b in L)+'</ol>'
@@ -11,7 +15,7 @@ def video(f,alt,cap,ar='16/9'): return f'<figure class="marco" style="--ar:{ar}"
 
 NOMBRES=[]
 def pj(id,nom,res,ficha,media,cuerpo):
-    NOMBRES.append((id,nom)); f=''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k,v in ficha)
+    NOMBRES.append((id,nom)); f=''.join(f'<div><dt>{k}</dt><dd>{chips(v) if isinstance(v,list) else v}</dd></div>' for k,v in ficha)
     return id,f'''<article class="pj" data-vista="{id}" data-titulo="{nom}" hidden>
 <div class="ancho"><header class="cabeza"><p class="orden"><i>martxel@github</i>:~$ <b>cd {id} &amp;&amp; cat LEEME.md</b></p><h1 tabindex="-1">{nom}</h1><p class="resumen">{res}</p><dl class="ficha">{f}</dl>
 {media}</header>
@@ -19,7 +23,7 @@ def pj(id,nom,res,ficha,media,cuerpo):
 %SIGUE_{id}%</article>'''
 
 def capas(id,titulo,texto,L):
-    li=''.join(f'<li style="--k:{c}"><button type="button" aria-expanded="false">{n}</button><p>{t}</p></li>' for n,c,t in L)
+    li=''.join(f'<li style="--k:{c}"><button type="button" aria-expanded="false"{" class=con" if l else ""}>{img(l[0]) if l else ""}<span>{n}</span></button><p>{t}</p></li>' for n,c,t,*l in L)
     return f'<section class="bloque" id="capas-{id}"><h2>{titulo}</h2><p>{texto}</p><div class="capas"><div class="escena tres" role="img" aria-label="Modelo 3D de las {len(L)} capas, una encima de otra"></div><div><ol class="lista">{li}</ol><button class="mando junta" type="button">Juntar las capas</button></div></div></section>'
 
 DIDACTICO='<p class="didactico"><b>Hecho con fines didácticos y para aprender.</b> Lo empecé porque me pareció un gran reto: que los avisos de un tipster lleguen solos a una casa de apuestas, con el importe que toca y sin tener que hacer nada. Lo que me llevo es todo lo que hay por medio.</p>'
@@ -33,13 +37,13 @@ PELI='''<section class="bloque" style="margin-top:0"><h2>De un mensaje de Telegr
 <p class="nota">Maqueta con equipos, saldo y casa de apuestas inventados. No se conecta a nada ni usa dinero. Está aquí para explicar cómo funciona: el proyecto es didáctico.</p></section>'''
 
 CAPAS_T=capas('telescraperra','La arquitectura, capa a capa','Gira el modelo y toca una capa para abrirla. Los paquetes verdes hacen el mismo camino que un aviso: entran por arriba y salen por abajo.',[
- ('Telegram','#2aabee','Telethon escucha solo los grupos elegidos y guarda texto e imágenes. Cada grupo tiene su propia regla de importe: fija o proporcional al aviso.'),
- ('Clasificador con IA','#8250df','Un modelo de visión lee el mensaje o la captura y responde con un esquema de Pydantic. Lo que no encaja en el esquema no pasa.'),
- ('Cola asíncrona','#bf8700','Dos colas de asyncio: una reparte las peticiones a la IA y otra maneja el navegador, con un solo cupón a la vez para que nada se pise.'),
- ('Navegador','#1f6feb','Playwright con Camoufox. Inicia sesión y no la da por buena hasta ver el saldo, cierra los avisos de la web y busca el partido.'),
- ('Selector de cuotas','#cf222e','Unas 95 KB de JavaScript propio que recorren una página virtualizada, entienden listas, matrices, pestañas y tablas, y llegan a la casilla exacta.'),
- ('Verificación','#1a7f37','Se lee el cupón después de cada clic. Al final, una segunda lectura con IA de la captura confirma que están esas líneas y solo esas.'),
- ('Panel: decides tú','#57606a','Servidor web propio con cola, capturas e historial cifrado. Por defecto nada se envía sin que una persona pulse el botón.')])
+ ('Telegram','#2aabee','Telethon escucha solo los grupos elegidos y guarda texto e imágenes. Cada grupo tiene su propia regla de importe: fija o proporcional al aviso.','telegram'),
+ ('Clasificador con IA','#8250df','Un modelo de visión lee el mensaje o la captura y responde con un esquema de Pydantic. Lo que no encaja en el esquema no pasa.','gemini'),
+ ('Cola asíncrona','#bf8700','Dos colas de asyncio: una reparte las peticiones a la IA y otra maneja el navegador, con un solo cupón a la vez para que nada se pise.','python'),
+ ('Navegador','#1f6feb','Playwright con Camoufox. Inicia sesión y no la da por buena hasta ver el saldo, cierra los avisos de la web y busca el partido.','camoufox'),
+ ('Selector de cuotas','#cf222e','Unas 95 KB de JavaScript propio que recorren una página virtualizada, entienden listas, matrices, pestañas y tablas, y llegan a la casilla exacta.','javascript'),
+ ('Verificación','#1a7f37','Se lee el cupón después de cada clic. Al final, una segunda lectura con IA de la captura confirma que están esas líneas y solo esas.','playwright'),
+ ('Panel: decides tú','#57606a','Servidor web propio con cola, capturas e historial cifrado. Por defecto nada se envía sin que una persona pulse el botón.','html5')])
 
 RED='''<section class="bloque"><h2>Dentro del clasificador</h2><p>El modelo es Gemini, y no lo he entrenado yo. Mi trabajo está alrededor: qué se le pregunta, en qué formato tiene que contestar y qué pasa cuando no está seguro. Así viaja un mensaje.</p><div class="mandos" id="red-casos" style="margin-top:22px"><button class="mando" type="button" aria-pressed="true">Texto</button><button class="mando" type="button" aria-pressed="false">Captura con texto</button><button class="mando" type="button" aria-pressed="false">No es una apuesta</button></div>
 <div class="red tres" id="red" role="img" aria-label="Red neuronal en 3D: entran las palabras y los trozos de imagen y salen seis campos">'''+''.join(f'<div data-et="{p}" class="{c}"><span>{t}</span></div>' for p,t,c in [('4,1.95,0','apuesta',''),('4,1.17,0','deporte',''),('4,.39,0','partido',''),('4,-.39,0','mercado',''),('4,-1.17,0','importe',''),('4,-1.95,0','descartar',''),('-4,2.72,0','palabras','izq'),('-4,-.62,0','imagen','izq')])+'''</div><p class="nota">Dibujo simplificado: un modelo real tiene miles de millones de parámetros. Lo que sí es exacto es la idea: entran palabras y trozos de imagen, y sale siempre el mismo formulario.</p></section>'''
@@ -51,22 +55,43 @@ DOCS='''<section class="bloque" id="documentos"><h2>Lo que sale: cinco documento
 <p class="nota">Documentos generados con el programa real y datos ficticios: empresa, cliente, piezas y códigos son inventados. El QR y los códigos de barras se pueden leer.</p></section>'''
 
 CAPAS_A=capas('albaranes','La arquitectura, capa a capa','Todo ocurre en el navegador de quien lo usa. SharePoint pone la página, los permisos y el almacén.',[
- ('Formulario','#1f6feb','Datos fijos bloqueados, catálogo de artículos y ayuda visual en cada campo. Interfaz en tres idiomas.'),
- ('Validación','#bf8700','Cada regla devuelve un código, el campo afectado y un mensaje claro. Distingue errores de avisos.'),
+ ('Formulario','#1f6feb','Datos fijos bloqueados, catálogo de artículos y ayuda visual en cada campo. Interfaz en tres idiomas.','microsoft'),
+ ('Validación','#bf8700','Cada regla devuelve un código, el campo afectado y un mensaje claro. Distingue errores de avisos.','typescript'),
  ('Cálculo','#8250df','Fechas en la zona horaria de la planta, contenedores, totales y división en varios documentos cuando no caben las líneas.'),
  ('QR y Code 39','#57606a','Codificadores propios en TypeScript. Se dibujan en vectorial, con el módulo en milímetros exactos para que el lector no falle.'),
  ('Cinco PDF','#cf222e','pdf-lib coloca cada casilla en su sitio y encoge la letra solo si hace falta. Con los mismos datos salen siempre los mismos bytes.'),
- ('Biblioteca y lista','#1a7f37','Los PDF van a una biblioteca del sitio y los datos a una lista, con la sesión de quien está usando la página.')])
+ ('Biblioteca y lista','#1a7f37','Los PDF van a una biblioteca del sitio y los datos a una lista, con la sesión de quien está usando la página.','microsoft')])
 
 CAPAS_K=capas('kaminoko','La portada, separada en capas','Lo que parece una sola imagen son seis cosas distintas. Tócalas para ver qué hace cada una.',[
  ('Texto en tres idiomas','#57606a','Castellano, euskera e inglés con selector propio, sin plugin. Los titulares entran línea a línea y todo se lee aunque no haya JavaScript.'),
  ('Niebla y aves','#8c959f','Una bandada de verdad: cada ave sigue a sus vecinas y esquiva el cursor. La niebla es la de la marisma por la mañana.'),
- ('Agua en WebGL','#1f6feb','Un shader escrito a mano deforma el vídeo con cada gota. Es el mismo de la demo de arriba.'),
+ ('Agua en WebGL','#1f6feb','Un shader escrito a mano deforma el vídeo con cada gota. Es el mismo de la demo de arriba.','webgl'),
  ('Vídeo de la costa','#0a3069','Vídeo aéreo del hotel. En el móvil se cambia por un bucle de 140 KB.'),
- ('Tema de WordPress','#8250df','Plantillas en PHP desde cero, con color, letra y espacio definidos en un solo sitio.'),
- ('Reservas, sin tocar','#1a7f37','WooCommerce sigue llevando habitaciones, disponibilidad y cobros. Si el calendario está activo, aparece en la ficha; si no, hay una solicitud por correo.')])
+ ('Tema de WordPress','#8250df','Plantillas en PHP desde cero, con color, letra y espacio definidos en un solo sitio.','wordpress'),
+ ('Reservas, sin tocar','#1a7f37','WooCommerce sigue llevando habitaciones, disponibilidad y cobros. Si el calendario está activo, aparece en la ficha; si no, hay una solicitud por correo.','woocommerce')])
 
 LIBRO='<section class="bloque"><h2>Hojea el cuaderno</h2><p>Páginas reales del cuaderno en un libro que se puede girar. Toca una página para pasarla.</p><div class="libro tres" id="libro" role="img" aria-label="Libro en 3D con las páginas de La Cursiva"></div><div class="mandos" style="justify-content:center;align-items:center;margin-top:8px"><button class="mando" type="button" id="antes">Anterior</button><span id="pagina" aria-live="polite" style="min-width:13em;text-align:center">Cubierta</span><button class="mando" type="button" id="luego">Siguiente</button></div></section>'
 
 LIGAS=['Hierro','Bronce','Plata','Oro','Platino','Esmeralda','Diamante','Maestro','Gran Maestro','Aspirante']
 RANGOS='<section class="bloque"><h2>Diez rangos, diez escudos en 3D</h2><p>Los emblemas de las clasificatorias están modelados por código: metal, esmalte, piedras y plumas. Los mismos que lleva la app.</p><div class="rangos"><div class="tres" id="rangos" role="img" aria-label="Emblema de rango en 3D"></div><div><p id="liga" aria-live="polite">Oro</p><div id="ligas">'+''.join(f'<button type="button" data-n="{n}" aria-label="{n}" aria-pressed="{str(i==3).lower()}"><img src="img/rangos/{n.lower().replace(" ","_")}.webp" alt="" width="256" height="256" loading="lazy"></button>' for i,n in enumerate(LIGAS))+'</div></div></div></section>'
+
+CAPAS_M=capas('akormus','La arquitectura, capa a capa','El motor no sabe que existe Android: las reglas y el cálculo viven en un módulo de Kotlin puro que se prueba en segundos, sin emulador. Encima van la máquina, el estado y la mesa.',[
+ ('Mesa','#4285f4','Jetpack Compose dibuja el tapete, las cartas y las piedras en perspectiva, medidos en centímetros, y anima cada jugada.','compose'),
+ ('Estado de la partida','#7f52ff','El ViewModel guarda la partida versión a versión: lances, envites, marcador y a quién le toca hablar.','kotlin'),
+ ('La máquina','#cf222e','Lee la mesa y decide por la partida, no solo por el lance: quién cortó, cuántas cartas echó cada uno, quién envidó. Juega y habla en pareja.'),
+ ('Simulador','#bf8700','Monte Carlo con pesos y restricciones: miles de repartos posibles, y cuentan más los que explican lo que se ha visto en la mesa.'),
+ ('Motor de reglas','#1a7f37','Lances, envites, pares, juego y recuento, sin una sola línea de Android. Es lo que más pruebas tiene detrás.','kotlin'),
+ ('En línea','#dd2c00','Cuatro móviles, cuatro motores iguales y la misma semilla. Solo viajan las jugadas, y Firebase hace de mensajero.','firebase')])
+
+CORREO='asteinzamartxel@gmail.com'
+LINKEDIN='https://es.linkedin.com/in/martxel-asteinza-ansola-6b36a7439'
+CAJON=f'''<button class="tirador" type="button" id="abre-cajon" aria-haspopup="dialog">{img('gmail')}<span>Escríbeme</span></button>
+<dialog class="cajon" id="cajon" aria-labelledby="t-cajon"><form id="mensaje" novalidate>
+<header><h2 id="t-cajon">Escríbeme</h2><button class="mando cierra" type="button" aria-label="Cerrar">Cerrar</button></header>
+<label>Tu correo o tu teléfono<input id="m-contacto" name="contacto" autocomplete="email" inputmode="email" maxlength="120" aria-describedby="e-contacto"><small id="e-contacto"></small></label>
+<label>Título<input id="m-titulo" name="titulo" maxlength="120" autocomplete="off" aria-describedby="e-titulo"><small id="e-titulo"></small></label>
+<label>Mensaje<textarea id="m-texto" name="texto" rows="7" maxlength="4000" aria-describedby="e-texto"></textarea><small id="e-texto"></small></label>
+<input class="solo" id="m-web" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="boton lleno" type="submit">Enviar mensaje</button>
+<p class="resultado" id="resultado" role="status"></p>
+<p class="nota">Me llega a <a href="mailto:{CORREO}">{CORREO}</a> a través de FormSubmit. Solo uso tus datos para contestarte.</p></form></dialog>'''

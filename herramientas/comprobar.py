@@ -17,7 +17,7 @@ if html != antes:
     fallos.append("index.html no coincide con los textos: ejecuta herramientas/generar.py y súbelo")
 
 # archivos que piden el HTML, el CSS y los módulos
-for ruta in set(re.findall(r'(?:src|href|poster)="((?!https?:|data:|#)[^"]+)"', html)):
+for ruta in set(re.findall(r'(?:src|href|poster)="((?!https?:|mailto:|data:|#)[^"]+)"', html)):
     if not (RAIZ / ruta).exists():
         fallos.append(f"index.html pide {ruta} y no existe")
 for css in (RAIZ / "css").glob("*.css"):

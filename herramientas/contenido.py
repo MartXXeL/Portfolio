@@ -1,7 +1,7 @@
 """Textos de los cinco proyectos. generar.py los convierte en index.html."""
 P=[]
 P.append(pj('telescraperra','Telescraperra','Lee avisos en Telegram, monta la apuesta en la web de la casa y comprueba lo que ha hecho. Luego espera a que una persona diga que sí.',
- [('Qué es','Automatización de uso personal, con panel web propio'),('Hecho con','Python, Playwright y Camoufox, Telethon, Gemini, SQLite, GitHub Actions'),('Estado','Funciona de principio a fin. Código privado')],
+ [('Qué es','Automatización de uso personal, con panel web propio'),('Hecho con',['Python','Playwright','Camoufox','Telegram','Gemini','Pydantic','SQLite','GitHub Actions']),('Estado','Funciona de principio a fin. Código privado')],
  DIDACTICO,
  PELI+dos(('El problema','Un aviso llega como texto suelto o como captura. Entre leerlo y tenerlo montado hay que encontrar el partido, dar con el mercado exacto entre cientos y no equivocarse de casilla.'),
      ('El reto','Automatizar los avisos de un tipster en una casa de apuestas, respetando el importe de cada uno, sin tener que hacer nada. Todo ese recorrido, en fútbol, tenis, baloncesto y League of Legends, y sin dejar nunca un cupón mal montado. Si algo no cuadra, el sistema para y lo dice.'))
@@ -23,15 +23,14 @@ P.append(pj('telescraperra','Telescraperra','Lee avisos en Telegram, monta la ap
   ('Los fallos de verdad','Cuotas que cambian a mitad, un vídeo en directo que tapa los botones, una guía de novedades que se pone encima de las cuotas. Cada uno acabó en una regla y en una prueba.')]))))
 
 P.append(pj('akormus','Akormus','Una app Android para aprender, practicar y jugar al mus. Con un motor de probabilidades propio y una máquina que juega en pareja, como en el bar.',
- [('Qué es','Juego propio, diseñado y programado desde cero'),('Hecho con','Kotlin, Jetpack Compose, Monte Carlo, Firebase, GitHub Actions'),('Estado','Versión 0.7.12, en preparación para Google Play')],
+ [('Qué es','Juego propio, diseñado y programado desde cero'),('Hecho con',['Kotlin','Jetpack Compose','Firebase','GitHub Actions']),('Estado','Versión 0.7.12, en preparación para Google Play')],
  '''<div class="mesa" id="mus"><div class="tapete"><div class="pano"><span class="p2"></span><span class="p1"></span><span class="p3"></span></div><div class="mano"></div></div>
 <div><img class="icono" src="img/mus/logo.webp" alt="Icono de Akormus" width="76" height="76"><dl class="lances"></dl><p id="mus-n" aria-live="off"></p><div class="mandos" role="group" aria-label="Tu posición en la mesa"></div><div class="mandos"><button class="opcion" type="button" id="repartir">Repartir otra mano</button></div></div></div>
 <p class="nota">La calculadora de Akormus, portada a esta página: toca una carta para cambiarla. Cada cifra es la probabilidad de que tu pareja gane ese lance, simulando 40.000 repartos en tu navegador.</p>''',
  dos(('El problema','Las apps de mus que probé son casi solo la mesa. Cuesta aprender en ellas por qué una jugada es buena, y es habitual que la máquina eche órdagos sin sentido.'),
      ('El objetivo','Un solo sitio para aprender las reglas a ocho reyes, estudiar jugadas con cifras y jugar contra una máquina que piensa la partida entera y no solo el lance.'))
  +RANGOS+MOVILES
- +bloque('Cómo está hecho','El motor no sabe que existe Android. Todas las reglas y todo el cálculo viven en un módulo de Kotlin puro que se prueba en segundos, sin emulador.',
-  flujo([('Motor','Reglas, lances, envites y recuento'),('Simulador','Monte Carlo con pesos y restricciones'),('La máquina','Lee la mesa y decide por la partida'),('ViewModel','Estado de la partida, versión a versión'),('Mesa','Compose dibuja y anima en perspectiva'),('En línea','Cuatro motores iguales con la misma semilla')]))
+ +CAPAS_M
  +bloque('Decisiones que importan','',dec([
   ('Pesar cada reparto','Saber que un rival «se queda un rey» cambia las cartas que quedan para los demás. Cada reparto simulado lleva un peso según cuántas cartas podía elegir, y así el resultado no depende del orden en que se rellena.'),
   ('Una máquina que lee la mesa','El nivel profesional simula miles de repartos y da más valor a los que explican lo que ha hecho cada uno: quién cortó, cuántas cartas echó, quién envidó o pasó.'),
@@ -47,7 +46,7 @@ P.append(pj('akormus','Akormus','Una app Android para aprender, practicar y juga
   ('Lo siguiente','Subir la primera versión a la prueba interna de Google Play.')]))))
 
 P.append(pj('albaranes','Albaranes','Una aplicación dentro de SharePoint que convierte un formulario en los albaranes de un envío, con su QR y sus códigos de barras, y guarda el histórico.',
- [('Qué es','Proyecto profesional para una empresa'),('Hecho con','TypeScript, SharePoint Framework, pdf-lib, Python, Vitest, Playwright'),('Estado','Terminado y en uso')],
+ [('Qué es','Proyecto profesional para una empresa'),('Hecho con',['TypeScript','SharePoint Framework','Python','Vitest','Playwright','pdf-lib']),('Estado','Terminado y en uso')],
  video('albaranes','La aplicación en una página de SharePoint: histórico, formulario de un albarán nuevo y aviso de un dato que falta','La aplicación real en una simulación de SharePoint. Empresa, clientes, piezas y colores se han cambiado por datos ficticios.','16/10'),
  dos(('El problema','Un cliente pide que cada envío lleve un documento con campos en posiciones fijas, códigos de barras y un QR con datos estructurados. El programa de gestión no lo genera y no compensa modificarlo.'),
      ('El objetivo','Que administración rellene un formulario, el programa calcule todo lo calculable y salgan los PDF listos para imprimir. Sin servidores, sin licencias nuevas y con la cuenta de siempre.'))
@@ -66,7 +65,7 @@ P.append(pj('albaranes','Albaranes','Una aplicación dentro de SharePoint que co
   ('Entrega','Guía de usuario, guía de instalación para informática, prueba con usuarios en el sitio real y paquete publicado.')]))))
 
 P.append(pj('kaminoko','Kamiñoko','La web nueva de un hotel de nueve habitaciones en Urdaibai, con el agua, la niebla y las aves de la ría dentro de la página.',
- [('Qué es','Renovación completa de la web de un hotel rural'),('Hecho con','WordPress, WooCommerce, PHP, JavaScript y WebGL sin librerías'),('Estado','Tema terminado. Falta probarlo en el alojamiento del hotel')],
+ [('Qué es','Renovación completa de la web de un hotel rural'),('Hecho con',['WordPress','WooCommerce','PHP','JavaScript','WebGL']),('Estado','Tema terminado. Falta probarlo en el alojamiento del hotel')],
  video('kaminoko','Recorrido por la portada: costa aérea con efecto de agua, habitaciones en horizontal y secciones a pantalla completa','Vista previa del tema. Fotos y vídeo del propio Hotel Kamiñoko.'),
  dos(('El problema','La web antigua se quedaba corta: depende de plugins de maquetación pesados y no transmite cómo es el sitio. Pero el motor de reservas funciona y el hotel vive de él.'),
      ('El objetivo','Cambiar toda la capa visual sin tocar habitaciones, disponibilidad ni cobros. Un tema de WordPress desde cero, con la calma de un hotel pequeño y sin perder un solo dato real.'))
@@ -81,7 +80,7 @@ P.append(pj('kaminoko','Kamiñoko','La web nueva de un hotel de nueve habitacion
   +etapas([('Tema','Portada, habitaciones, reservas, entorno, galería, noticias, legales y 404, probado en un WordPress local con y sin tienda.'),('Vista previa','Copia estática en los tres idiomas para que el hotel la vea sin instalar nada.'),('Lo siguiente','Probar el calendario de reservas en una copia del alojamiento real y publicar.')]))))
 
 P.append(pj('cursiva','La Cursiva','La web de un cuaderno de caligrafía. El libro flota en 3D, pasa páginas de verdad y la página te mide la letra.',
- [('Qué es','Proyecto de emprendimiento: un cuaderno propio, su contenido y su web de venta'),('Hecho con','JavaScript, Three.js, SVG y Canvas'),('Estado','Web terminada en vista previa. La venta aún no está abierta')],
+ [('Qué es','Proyecto de emprendimiento: un cuaderno propio, su contenido y su web de venta'),('Hecho con',['JavaScript','Three.js','SVG']),('Estado','Web terminada en vista previa. La venta aún no está abierta')],
  video('cursiva','Recorrido por La Cursiva: el libro en 3D en una biblioteca oscura, la escena del escritorio y el libro abriéndose','La web, grabada en el navegador. Las fotos de ambiente están generadas con IA. El libro y sus páginas son los del producto.'),
  '<div class="bloque"><div class="pluma" id="pluma" role="img" aria-label="Escribe con elegancia"></div></div>'
  +dos(('El problema','Es un proyecto de emprendimiento y empieza con una contradicción: vender en una pantalla algo que trata de alejarse de ella. Un PDF con ejercicios no luce en una foto plana y nadie compra un cuaderno sin hojearlo.'),

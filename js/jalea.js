@@ -13,7 +13,7 @@ export function jalea(caja) {
 
   function talla() {
     const w = caja.clientWidth, h = caja.clientHeight; if (!w || (w === W && h === H)) return;
-    W = w; H = h; dpr = Math.min(devicePixelRatio || 1, 2); c.width = W * dpr; c.height = H * dpr; escala = W < 560 ? .84 : 1.12;
+    W = w; H = h; dpr = Math.min(devicePixelRatio || 1, 2); c.width = W * dpr; c.height = H * dpr; escala = W < 560 ? .72 : 1;
     if (cuerpos.length) tira(); else pinta();
   }
 
@@ -34,12 +34,12 @@ export function jalea(caja) {
     return P;
   }
 
-  function nueva([nombre, color, icono], i) {
+  function nueva([nombre, color, icono, lado = 24], i) {
     x.font = fuente(); const h = ALTO * escala, w = x.measureText(nombre).width + (58 * escala), q = contorno(w, h);
     const ox = w / 2 + 12 + Math.random() * Math.max(1, W - w - 24), oy = -60 - i * 54 * escala, a = (Math.random() - .5) * 1.1, C = Math.cos(a), S = Math.sin(a);
     let xx = 0, xy = 0, yy = 0; for (const [u, v] of q) { xx += u * u; xy += u * v; yy += v * v; } const det = xx * yy - xy * xy;
     const n = parseInt(color.slice(1), 16), L = (.3 * (n >> 16) + .59 * (n >> 8 & 255) + .11 * (n & 255)) / 255;
-    return { nombre, color, icono: new Path2D(icono), tinta: L > .66 ? '#1f2328' : '#fff', w, h, q, inv: [yy / det, -xy / det, xx / det], A: [1, 0, 0, 1], cx: ox, cy: oy,
+    return { nombre, color, icono: new Path2D(icono), lado, tinta: L > .66 ? '#1f2328' : '#fff', w, h, q, inv: [yy / det, -xy / det, xx / det], A: [1, 0, 0, 1], cx: ox, cy: oy,
       p: q.map(([u, v]) => ({ x: ox + u * C - v * S, y: oy + u * S + v * C, vx: 0, vy: 0, px: 0, py: 0 })) };
   }
 
@@ -102,7 +102,7 @@ export function jalea(caja) {
       x.save(); x.clip(); x.transform(a, d, c1, e, b.cx, b.cy);
       const g = x.createLinearGradient(0, -b.h / 2, 0, b.h / 2); g.addColorStop(0, '#ffffff66'); g.addColorStop(.42, '#ffffff14'); g.addColorStop(.7, '#ffffff00'); g.addColorStop(1, '#00000038'); x.fillStyle = g; x.fillRect(-b.w, -b.h, b.w * 2, b.h * 2);
       x.fillStyle = '#ffffff70'; x.beginPath(); x.ellipse(-b.w * .16, -b.h * .33, b.w * .27, b.h * .075, 0, 0, 7); x.fill();
-      x.fillStyle = b.tinta; const s = 19 * escala / 24; x.save(); x.translate(-b.w / 2 + 15 * escala, -12 * s); x.scale(s, s); x.fill(b.icono); x.restore();
+      x.fillStyle = b.tinta; const s = 19 * escala / b.lado; x.save(); x.translate(-b.w / 2 + 15 * escala, -b.lado / 2 * s); x.scale(s, s); x.fill(b.icono); x.restore();
       x.font = fuente(); x.textBaseline = 'middle'; x.fillText(b.nombre, -b.w / 2 + 42 * escala, 1); x.restore();
       x.strokeStyle = '#ffffff40'; x.lineWidth = 1.2; x.stroke();
     }
