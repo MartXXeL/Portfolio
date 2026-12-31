@@ -116,7 +116,7 @@ CAPAS_M=capas('akormus','La arquitectura, capa a capa','El motor no sabe que exi
 
 CORREO='asteinzamartxel@gmail.com'
 # Clave de Web3Forms (es pública, va en la página). Vacía: el formulario abre la app de correo con todo escrito.
-CLAVE=''
+CLAVE='3128814d-6c44-437e-9763-fbea38b6a679'
 LINKEDIN='https://es.linkedin.com/in/martxel-asteinza-ansola-6b36a7439'
 EQUIS='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
 CAJON=f'''<button class="tirador" type="button" id="abre-cajon" aria-haspopup="dialog">{img('gmail')}<span>Escríbeme</span></button>
